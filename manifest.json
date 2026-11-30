@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Symphony Capture",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Capture a screenshot or page element and file it as a Symphony ticket.",
   "permissions": ["activeTab", "scripting", "storage", "debugger"],
   "background": {
