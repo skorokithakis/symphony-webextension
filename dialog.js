@@ -12,7 +12,7 @@ const settingsButton = document.querySelector("#open-settings");
 const draftLine = document.querySelector("#draft");
 const form = document.querySelector("#form");
 const comment = document.querySelector("#comment");
-const repoSelect = document.querySelector("#repo");
+const projectSelect = document.querySelector("#project");
 const startNow = document.querySelector("#start");
 const cancel = document.querySelector("#cancel");
 const send = document.querySelector("#send");
@@ -81,7 +81,7 @@ function showForm() {
   send.hidden = false;
   closeButton.hidden = true;
   comment.focus();
-  loadRepos();
+  loadProjects();
 }
 
 // The result and error views share the panel's head and button row.
@@ -115,7 +115,7 @@ function showResult({ ticketId, ticketUrl, started }) {
 }
 
 function setEnabled(enabled) {
-  for (const control of [comment, repoSelect, startNow, cancel, send]) {
+  for (const control of [comment, projectSelect, startNow, cancel, send]) {
     control.disabled = !enabled;
   }
   sending = !enabled;
@@ -131,7 +131,7 @@ function showFailure({ error, hint, draft, settings }) {
   }
 }
 
-async function loadRepos() {
+async function loadProjects() {
   let data;
   try {
     data = await dialogData(capture.origin);
@@ -140,25 +140,26 @@ async function loadRepos() {
     return;
   }
 
-  const repos = data.repos ?? [];
-  if (repos.length === 0) {
+  const projects = data.projects ?? [];
+  if (projects.length === 0) {
     showFailure({
-      error: "Symphony has no repositories configured.",
+      error: "Symphony has no projects configured.",
       hint: "Add one in Symphony, then try again.",
     });
     return;
   }
 
-  repoSelect.replaceChildren(
-    ...repos.map((repo) => {
+  projectSelect.replaceChildren(
+    ...projects.map((project) => {
       const option = document.createElement("option");
-      option.textContent = repo.name || repo.url;
-      option.value = repo.url;
+      option.textContent = project.name || project.url;
+      option.value = project.url;
       return option;
     }),
   );
-  if (repos.some((repo) => repo.url === data.lastRepo)) repoSelect.value = data.lastRepo;
-  repoSelect.disabled = false;
+  if (projects.some((project) => project.url === data.lastProject))
+    projectSelect.value = data.lastProject;
+  projectSelect.disabled = false;
   send.disabled = false;
 }
 
@@ -183,7 +184,7 @@ async function submit() {
       pageTitle: capture.pageTitle,
       pageUrl: capture.pageUrl,
       comment: text,
-      repo: repoSelect.value,
+      project: projectSelect.value,
       start: startNow.checked,
     });
   } catch (error) {

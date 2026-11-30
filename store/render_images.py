@@ -257,10 +257,10 @@ def serve(route: Route) -> None:
 
 def api_response(path: str) -> str:
     """The smallest Symphony API that the dialog's send flow needs."""
-    if path == "/api/v1/repos":
+    if path == "/api/v1/projects":
         return json.dumps(
             {
-                "repos": [
+                "projects": [
                     {"name": "example/web-app", "url": "example/web-app"},
                     {"name": "example/design-system", "url": "example/design-system"},
                 ]
@@ -325,9 +325,9 @@ def render_screenshots(page: Page) -> None:
     dialog = page.frame_locator("iframe")
     dialog.locator("#form").wait_for(state="visible")
     dialog.locator("#thumbnail").evaluate("(image) => image.decode()")
-    dialog.locator("#repo:not([disabled])").wait_for()
+    dialog.locator("#project:not([disabled])").wait_for()
     dialog.locator("body").evaluate("async () => { await document.fonts.ready; }")
-    dialog.locator("#repo").select_option("example/web-app")
+    dialog.locator("#project").select_option("example/web-app")
     dialog.locator("#comment").fill(COMMENT)
     dialog.locator("#start").check()
     dialog.locator("body").evaluate("() => document.activeElement?.blur()")

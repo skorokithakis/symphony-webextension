@@ -48,16 +48,16 @@ async function request(path, { method = "GET", headers = {}, body } = {}) {
   return response.json();
 }
 
-export function listRepos() {
-  return request("/repos");
+export function listProjects() {
+  return request("/projects");
 }
 
 // Always a Draft so files can be attached before Start; see uploadFile.
-export function createDraftTicket({ title, description, repo }) {
+export function createDraftTicket({ title, description, project }) {
   return request("/tickets", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title, description, repo }),
+    body: JSON.stringify({ title, description, project }),
   });
 }
 

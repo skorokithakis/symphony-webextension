@@ -25,11 +25,11 @@ Text to paste into the Developer Dashboard. Build the upload with `./package.sh`
 > • Select an element: click an element. The ticket also gets its CSS selector.
 > • Full page: the whole document, top to bottom.
 >
-> Write a comment, choose a repository and click Send. The extension creates the ticket
+> Write a comment, choose a project and click Send. The extension creates the ticket
 > with the screenshot attached, the page title and URL in the description, and links you
 > to it. Tick "Start now" to have the agent begin at once.
 >
-> Requirements: a Symphony server, version 0.12.0 or later, with an API token. The
+> Requirements: a Symphony server, version 0.12.1 or later, with an API token. The
 > extension does nothing until you enter the server's URL and token.
 >
 > Privacy: your captures go only to the Symphony server you configure. No analytics, no
@@ -63,7 +63,7 @@ Text to paste into the Developer Dashboard. Build the upload with `./package.sh`
 
 **storage justification:**
 
-> Stores the user's Symphony server URL, API token and the repository last used on each
+> Stores the user's Symphony server URL, API token and the project last used on each
 > site, locally in the browser. Web pages cannot read these values.
 
 **debugger justification:**

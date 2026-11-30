@@ -10,7 +10,7 @@ The extension keeps these values in your browser's local extension storage:
 
 - The base URL of your Symphony server.
 - Your Symphony API token.
-- The repository you last used on each website, so the dialog can choose it again.
+- The project you last used on each website, so the dialog can choose it again.
 
 Web pages cannot read these values. Only the extension's own pages can. They stay in this
 browser profile and are not synced.
@@ -22,14 +22,14 @@ The extension sends data only to the Symphony server at the base URL you set. Ev
 request carries your API token as a bearer token, so the server can check it.
 
 When the ticket dialog opens, the extension asks the server for its list of
-repositories. No capture data is in that request.
+projects. No capture data is in that request.
 
 When you click **Send**, it sends:
 
 - The screenshot you took.
 - The title and URL of the page.
 - The comment you wrote.
-- The repository you chose.
+- The project you chose.
 - In element mode, the CSS selector of the element.
 
 The extension sends nothing to the developer or to anyone else. It contains no analytics,

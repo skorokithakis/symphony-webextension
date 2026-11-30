@@ -8,7 +8,7 @@ for the agent.
 
 ## Requirements
 
-- Symphony 0.12.0 or later. That is the first release whose `/api/v1` accepts file uploads.
+- Symphony 0.12.1 or later. That is the first release whose `/api/v1` has projects.
 - `webui.api_token` set in Symphony's `config.yaml`.
 - If a proxy sits in front of Symphony, it must let unauthenticated `OPTIONS` requests to
   `/api/v1` through with Symphony's CORS headers intact. The browser sends one before every
@@ -58,7 +58,7 @@ Click the toolbar icon and choose a mode:
 
 Press Escape to cancel a selection.
 
-A dialog then shows the screenshot. Write your comment and choose a repository (the
+A dialog then shows the screenshot. Write your comment and choose a project (the
 extension remembers the last one you used on each site). Tick **Start now** if the agent
 should begin immediately; otherwise the ticket stays a Draft. Click **Send**, and the
 dialog links to the new ticket.

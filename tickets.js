@@ -2,12 +2,14 @@
 // client, the token and the base URL never reach a page: a page's CSP and its own
 // JavaScript cannot interfere with the request.
 
-import { createDraftTicket, deleteTicket, listRepos, startTicket, uploadFile } from "./api.js";
+import { createDraftTicket, deleteTicket, listProjects, startTicket, uploadFile } from "./api.js";
 import { getSettings } from "./settings.js";
 
-// One key holding every origin, so the dialog can look up "the repo I used last time on
-// this site" without a storage round trip per origin.
-const LAST_REPO_KEY = "lastRepoByOrigin";
+// One key holding every origin, so the dialog can look up "the project I used last time on
+// this site" without a storage round trip per origin. The key string stays "lastRepoByOrigin"
+// (Symphony's old name for projects) so that stored choices survive this rename; changing it
+// would silently empty everyone's dialog selection.
+const LAST_PROJECT_KEY = "lastRepoByOrigin";
 
 // Anything that comes back to the dialog. API errors carry the strings the API sent;
 // everything else (a dead network, a bug) only has a message.
@@ -20,8 +22,8 @@ export function errorPayload(error) {
 }
 
 export async function dialogData(origin) {
-  const [repos, lastRepoByOrigin] = await Promise.all([listRepos(), readLastRepos()]);
-  return { repos: repos.repos, lastRepo: lastRepoByOrigin[origin] ?? null };
+  const [projects, lastProjectByOrigin] = await Promise.all([listProjects(), readLastProjects()]);
+  return { projects: projects.projects, lastProject: lastProjectByOrigin[origin] ?? null };
 }
 
 export async function sendTicket({
@@ -31,7 +33,7 @@ export async function sendTicket({
   pageTitle,
   pageUrl,
   comment,
-  repo,
+  project,
   start,
 }) {
   const { baseUrl } = await getSettings();
@@ -43,7 +45,7 @@ export async function sendTicket({
   const draft = await createDraftTicket({
     title: buildTitle(pageTitle, pageUrl),
     description: buildDescription({ comment, selector, pageTitle, pageUrl }),
-    repo,
+    project,
   });
   const draftLink = {
     ticketId: draft.id,
@@ -64,9 +66,9 @@ export async function sendTicket({
     throw error;
   }
 
-  // Stored as soon as the ticket exists, so a failed Start does not forget the repo the
+  // Stored as soon as the ticket exists, so a failed Start does not forget the project the
   // user picked for this site.
-  await rememberRepo(origin, repo);
+  await rememberProject(origin, project);
 
   if (!start) return { ok: true, ...draftLink, started: false };
 
@@ -95,13 +97,13 @@ function buildDescription({ comment, selector, pageTitle, pageUrl }) {
   return lines.join("\n");
 }
 
-async function readLastRepos() {
-  const stored = await chrome.storage.local.get(LAST_REPO_KEY);
-  return stored[LAST_REPO_KEY] ?? {};
+async function readLastProjects() {
+  const stored = await chrome.storage.local.get(LAST_PROJECT_KEY);
+  return stored[LAST_PROJECT_KEY] ?? {};
 }
 
-async function rememberRepo(origin, repoUrl) {
-  const lastRepoByOrigin = await readLastRepos();
-  lastRepoByOrigin[origin] = repoUrl;
-  await chrome.storage.local.set({ [LAST_REPO_KEY]: lastRepoByOrigin });
+async function rememberProject(origin, projectUrl) {
+  const lastProjectByOrigin = await readLastProjects();
+  lastProjectByOrigin[origin] = projectUrl;
+  await chrome.storage.local.set({ [LAST_PROJECT_KEY]: lastProjectByOrigin });
 }
