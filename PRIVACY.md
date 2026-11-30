@@ -18,16 +18,19 @@ browser profile and are not synced.
 
 ## What the extension sends, and where
 
-The extension sends data only when you click **Send** in its dialog. It sends the data
-only to the Symphony server at the base URL you set:
+The extension sends data only to the Symphony server at the base URL you set. Every
+request carries your API token as a bearer token, so the server can check it.
+
+When the ticket dialog opens, the extension asks the server for its list of
+repositories. No capture data is in that request.
+
+When you click **Send**, it sends:
 
 - The screenshot you took.
 - The title and URL of the page.
 - The comment you wrote.
+- The repository you chose.
 - In element mode, the CSS selector of the element.
-- Your API token, to sign the request.
-
-It also asks that server for its list of repositories when the dialog opens.
 
 The extension sends nothing to the developer or to anyone else. It contains no analytics,
 no tracking and no advertising. It does not sell or share data.
