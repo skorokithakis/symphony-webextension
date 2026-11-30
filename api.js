@@ -53,11 +53,11 @@ export function listProjects() {
 }
 
 // Always a Draft so files can be attached before Start; see uploadFile.
-export function createDraftTicket({ title, description, project }) {
+export function createDraftTicket({ title, description, repoUrl }) {
   return request("/tickets", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title, description, project }),
+    body: JSON.stringify({ title, description, repo_url: repoUrl }),
   });
 }
 

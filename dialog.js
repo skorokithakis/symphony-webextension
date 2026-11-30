@@ -152,12 +152,12 @@ async function loadProjects() {
   projectSelect.replaceChildren(
     ...projects.map((project) => {
       const option = document.createElement("option");
-      option.textContent = project.name || project.url;
-      option.value = project.url;
+      option.textContent = project.name || project.repo_url;
+      option.value = project.repo_url;
       return option;
     }),
   );
-  if (projects.some((project) => project.url === data.lastProject))
+  if (projects.some((project) => project.repo_url === data.lastProject))
     projectSelect.value = data.lastProject;
   projectSelect.disabled = false;
   send.disabled = false;
@@ -184,7 +184,7 @@ async function submit() {
       pageTitle: capture.pageTitle,
       pageUrl: capture.pageUrl,
       comment: text,
-      project: projectSelect.value,
+      repoUrl: projectSelect.value,
       start: startNow.checked,
     });
   } catch (error) {

@@ -261,8 +261,11 @@ def api_response(path: str) -> str:
         return json.dumps(
             {
                 "projects": [
-                    {"name": "example/web-app", "url": "example/web-app"},
-                    {"name": "example/design-system", "url": "example/design-system"},
+                    {"name": "example/web-app", "repo_url": "example/web-app"},
+                    {
+                        "name": "example/design-system",
+                        "repo_url": "example/design-system",
+                    },
                 ]
             }
         )

@@ -33,7 +33,7 @@ export async function sendTicket({
   pageTitle,
   pageUrl,
   comment,
-  project,
+  repoUrl,
   start,
 }) {
   const { baseUrl } = await getSettings();
@@ -45,7 +45,7 @@ export async function sendTicket({
   const draft = await createDraftTicket({
     title: buildTitle(pageTitle, pageUrl),
     description: buildDescription({ comment, selector, pageTitle, pageUrl }),
-    project,
+    repoUrl,
   });
   const draftLink = {
     ticketId: draft.id,
@@ -68,7 +68,7 @@ export async function sendTicket({
 
   // Stored as soon as the ticket exists, so a failed Start does not forget the project the
   // user picked for this site.
-  await rememberProject(origin, project);
+  await rememberProject(origin, repoUrl);
 
   if (!start) return { ok: true, ...draftLink, started: false };
 
@@ -102,8 +102,8 @@ async function readLastProjects() {
   return stored[LAST_PROJECT_KEY] ?? {};
 }
 
-async function rememberProject(origin, projectUrl) {
+async function rememberProject(origin, repoUrl) {
   const lastProjectByOrigin = await readLastProjects();
-  lastProjectByOrigin[origin] = projectUrl;
+  lastProjectByOrigin[origin] = repoUrl;
   await chrome.storage.local.set({ [LAST_PROJECT_KEY]: lastProjectByOrigin });
 }
