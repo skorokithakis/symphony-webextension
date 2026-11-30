@@ -5,29 +5,50 @@
     <title>Symphony Capture options</title>
     <link rel="stylesheet" href="theme.css" />
     <style>
+      /* Literal sizes rather than new tokens: theme.css mirrors Symphony's own tokens, and
+         this full-tab page is the only place that needs steps larger than they provide. */
       body {
-        padding: var(--s6) var(--s4);
+        padding: 48px var(--s4);
       }
       main {
         max-width: 32rem;
         margin: 0 auto;
       }
-      h1 {
-        margin-bottom: var(--s2);
+      header {
+        display: flex;
+        align-items: center;
+        gap: var(--s4);
+        margin-bottom: var(--s5);
       }
-      p {
-        margin: 0 0 var(--s5);
+      header img {
+        flex: none;
+        width: 56px;
+        height: 56px;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.2;
+      }
+      header p {
+        margin: var(--s1) 0 0;
         color: var(--ink-2);
       }
+      /* The card matches the capture dialog's .panel, so the extension's surfaces agree. */
       form {
         display: flex;
         flex-direction: column;
         gap: var(--s4);
+        padding: var(--s5);
+        border: 1px solid var(--rule);
+        border-radius: var(--r3);
+        background: var(--surface);
+        box-shadow: var(--shadow-2);
       }
       .actions {
         display: flex;
         align-items: center;
         gap: var(--s3);
+        margin-top: var(--s2);
       }
       #status {
         color: var(--ink-2);
@@ -36,8 +57,13 @@
   </head>
   <body>
     <main>
-      <h1>Symphony Capture options</h1>
-      <p>Where the extension files tickets, and the token it files them with.</p>
+      <header>
+        <img src="icons/icon-128.png" alt="" />
+        <div>
+          <h1>Symphony Capture</h1>
+          <p>All the knobs you can tweak, and some you must.</p>
+        </div>
+      </header>
       <form id="settings">
         <label class="field">
           <span class="label">Base URL</span>
@@ -46,11 +72,11 @@
         <label class="field">
           <span class="label">API token</span>
           <input class="input" id="api-token" type="password" autocomplete="off" spellcheck="false" />
+          <span class="field-note">
+            The token is Symphony's <code>webui.api_token</code>. It is stored in this browser
+            profile only.
+          </span>
         </label>
-        <p class="field-note">
-          The token is Symphony's <code>webui.api_token</code>. It is stored in this browser
-          profile only.
-        </p>
         <div class="actions">
           <button class="btn btn--primary" type="submit">Save</button>
           <span id="status" role="status"></span>
