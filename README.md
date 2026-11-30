@@ -10,6 +10,9 @@ for the agent.
 
 - Symphony 0.12.0 or later. That is the first release whose `/api/v1` accepts file uploads.
 - `webui.api_token` set in Symphony's `config.yaml`.
+- If a proxy sits in front of Symphony, it must let unauthenticated `OPTIONS` requests to
+  `/api/v1` through with Symphony's CORS headers intact. The browser sends one before every
+  API call.
 
 
 ## Installation
@@ -62,6 +65,8 @@ title instead.
 
 ## Notes
 
+- After the popup closes, the browser keeps the keyboard focus. Click the page once before
+  you press Escape or type in the dialog.
 - Chrome shows its "is debugging this browser" bar for a moment during **Select an
   element** and **Full page**. Those modes use the debugger to capture content outside
   the viewport.

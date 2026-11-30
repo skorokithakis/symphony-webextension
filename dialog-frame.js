@@ -40,11 +40,16 @@
     // page's style-src cannot block it.
     frame.style.cssText =
       "position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2147483647; background: transparent;";
-    frame.addEventListener("load", () => frame.focus());
     root.append(frame);
     document.documentElement.append(host);
-    // Keys typed in the dialog must go to the extension page, so the frame takes focus
-    // as soon as it exists and again once its document has loaded.
+    // Keys typed in the dialog must go to the extension page, so the frame takes focus as
+    // soon as it exists.
+    //
+    // Nothing may focus the frame after this. dialog.js focuses the comment field once the
+    // worker answers its capture-data request, and that answer usually arrives before the
+    // frame's load event. A frame.focus() on load then takes the focus back: Chrome
+    // focuses the frame's body and drops the comment field that was already focused inside
+    // it, so the dialog looks ready but the keystrokes go nowhere.
     frame.focus();
   }
 })();
