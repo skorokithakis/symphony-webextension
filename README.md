@@ -17,7 +17,12 @@ for the agent.
 
 ## Installation
 
-The extension is not on the Chrome Web Store. Load it unpacked:
+The extension is an unlisted item on the Chrome Web Store, so search won't find it.
+Install it from its
+[store page](https://chromewebstore.google.com/detail/kblloeoafhcchlcfnmelfemfbdlhngmi),
+and pin **Symphony Capture** to the toolbar.
+
+To run it from source instead, load it unpacked:
 
 1. Clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
