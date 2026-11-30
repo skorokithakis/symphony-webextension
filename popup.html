@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Symphony Capture</title>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      body {
+        box-sizing: border-box;
+        width: 300px;
+        padding: var(--s3);
+      }
+      h1 {
+        margin-bottom: var(--s3);
+        font-size: var(--t-sm);
+        color: var(--ink-2);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      #setup {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s3);
+      }
+      #modes {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s2);
+      }
+      #error {
+        margin: var(--s1) 0 0;
+        color: var(--danger);
+        font-weight: 600;
+      }
+      #hint {
+        margin: var(--s1) 0 0;
+        color: var(--ink-3);
+      }
+      #error:empty,
+      #hint:empty {
+        display: none;
+      }
+      #footer {
+        margin: var(--s3) 0 0;
+        padding-top: var(--s3);
+        border-top: 1px solid var(--rule);
+        color: var(--ink-3);
+        font-size: var(--t-xs);
+      }
+      #settings-link {
+        color: var(--link);
+        font-size: var(--t-xs);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Symphony Capture</h1>
+    <form id="setup" hidden>
+      <label class="field">
+        <span class="label">Base URL</span>
+        <input class="input" id="base-url" type="url" required placeholder="https://symphony.example.com" />
+      </label>
+      <label class="field">
+        <span class="label">API token</span>
+        <input class="input" id="api-token" type="password" required autocomplete="off" spellcheck="false" />
+      </label>
+      <button class="btn btn--primary" type="submit">Save</button>
+    </form>
+    <div id="modes" hidden>
+      <button class="mode" type="button" data-mode="visible">
+        <svg class="mode__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="2.5" y="3.5" width="15" height="10" rx="1.5" />
+          <path d="M8 16.5h4" stroke-linecap="round" />
+        </svg>
+        <span>
+          <span class="mode__label">Visible area</span>
+          <span class="mode__text">What is on screen right now</span>
+        </span>
+      </button>
+      <button class="mode" type="button" data-mode="region">
+        <svg class="mode__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="4" width="14" height="11" rx="1.5" stroke-dasharray="3 2.5" />
+        </svg>
+        <span>
+          <span class="mode__label">Select a region</span>
+          <span class="mode__text">Drag a rectangle over the page</span>
+        </span>
+      </button>
+      <button class="mode" type="button" data-mode="element">
+        <svg class="mode__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3.5" width="9" height="8" rx="1.5" />
+          <path d="M11.5 10.5 17 12.6l-2.3 1 1.3 2.3-1.7.9-1.3-2.3-1.5 1.5z" stroke-linejoin="round" />
+        </svg>
+        <span>
+          <span class="mode__label">Select an element</span>
+          <span class="mode__text">Click one box, card or image</span>
+        </span>
+      </button>
+      <button class="mode" type="button" data-mode="full">
+        <svg class="mode__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="5.5" y="2.5" width="12" height="15" rx="1.5" />
+          <path d="M8.5 6h6M8.5 9h6M8.5 12h3.5" stroke-linecap="round" />
+        </svg>
+        <span>
+          <span class="mode__label">Full page</span>
+          <span class="mode__text">The whole document, top to bottom</span>
+        </span>
+      </button>
+      <p id="error" role="alert"></p>
+      <p id="hint"></p>
+    </div>
+    <p id="footer"><button class="link-btn" type="button" id="settings-link">Settings</button></p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

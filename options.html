@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Symphony Capture options</title>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      body {
+        padding: var(--s6) var(--s4);
+      }
+      main {
+        max-width: 32rem;
+        margin: 0 auto;
+      }
+      h1 {
+        margin-bottom: var(--s2);
+      }
+      p {
+        margin: 0 0 var(--s5);
+        color: var(--ink-2);
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s4);
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: var(--s3);
+      }
+      #status {
+        color: var(--ink-2);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Symphony Capture options</h1>
+      <p>Where the extension files tickets, and the token it files them with.</p>
+      <form id="settings">
+        <label class="field">
+          <span class="label">Base URL</span>
+          <input class="input" id="base-url" type="url" required placeholder="https://symphony.example.com" />
+        </label>
+        <label class="field">
+          <span class="label">API token</span>
+          <input class="input" id="api-token" type="password" autocomplete="off" spellcheck="false" />
+        </label>
+        <p class="field-note">
+          The token is Symphony's <code>webui.api_token</code>. It is stored in this browser
+          profile only.
+        </p>
+        <div class="actions">
+          <button class="btn btn--primary" type="submit">Save</button>
+          <span id="status" role="status"></span>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

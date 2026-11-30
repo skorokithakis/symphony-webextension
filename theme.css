@@ -1,0 +1,346 @@
+/* Symphony's own theme, reduced to the tokens and components the extension uses.
+   Copied from symphony_linear/webui/static/symphony.css (light and dark). The dark
+   theme follows the system. `--accent` is deliberately absent: in Symphony it means
+   "it is your turn", and nothing here has turns. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3f3f9;
+  --surface: #fcfcfe;
+  --sunken: #e6e6f1;
+  --rule: #d6d6e4;
+  --rule-2: #b5b5c9;
+  --ink: #17172b;
+  --ink-2: #42425a;
+  --ink-3: #5b5b74;
+  --danger: #a3301e;
+  --danger-bg: #f7e0d9;
+  --on-danger: #ffffff;
+  --link: #4d38c7;
+  --focus: #4d38c7;
+  --scrim: rgb(12 12 26 / 0.45);
+  --shadow-1: 0 1px 2px rgb(23 23 43 / 0.07);
+  --shadow-2: 0 10px 30px -10px rgb(23 23 43 / 0.22), 0 2px 6px rgb(23 23 43 / 0.06);
+  --font-text: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --t-xs: 12px;
+  --t-sm: 14px;
+  --t-md: 16px;
+  --t-lg: 18px;
+  --lh-text: 1.5;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --r1: 6px;
+  --r2: 10px;
+  --r3: 16px;
+  --r-round: 999px;
+  --dur: 0.14s;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --tap: 40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121222;
+    --surface: #1b1b30;
+    --sunken: #0a0a15;
+    --rule: #28283e;
+    --rule-2: #42425e;
+    --ink: #dfdfee;
+    --ink-2: #ababc2;
+    --ink-3: #8c8ca5;
+    --danger: #f29480;
+    --danger-bg: #3a1b15;
+    --on-danger: #2a0f0a;
+    --link: #b5a6ff;
+    --focus: #b5a6ff;
+    --scrim: rgb(0 0 0 / 0.6);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 12px 32px -10px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.3);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--t-sm)/var(--lh-text) var(--font-text);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--link);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--t-md);
+  font-weight: 600;
+}
+
+/* `hidden` must win over the display each component sets, which it otherwise would not:
+   .btn is inline-flex, the popup's setup form is flex, and so on. */
+[hidden] {
+  display: none !important;
+}
+
+/* Buttons: Symphony's .btn, .btn--primary and .btn--quiet. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r2);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  font: 500 var(--t-sm)/1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--ink-3);
+  background: var(--paper);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn--primary:hover {
+  background: var(--ink-2);
+  border-color: var(--ink-2);
+}
+
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 var(--s2);
+  color: var(--link);
+}
+
+.btn--quiet:hover {
+  border-color: transparent;
+  background: var(--sunken);
+}
+
+.btn:disabled {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--ink-3);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.link-btn:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+/* Fields: Symphony's .field and .input. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field > .label,
+.label {
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 9px var(--s3);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r2);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-md);
+  line-height: 1.5;
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.input:hover {
+  border-color: var(--ink-3);
+}
+
+.input:focus-visible {
+  outline: 0;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
+}
+
+textarea.input {
+  display: block;
+  resize: vertical;
+}
+
+.field-note {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.field-err {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* A surfaced failure, Symphony's .alert--error. */
+.notice {
+  padding: var(--s2) var(--s3);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: var(--r2);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+/* The dialog panel and its scrim. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--s4);
+  overflow: auto;
+  background: var(--scrim);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  box-sizing: border-box;
+  width: 420px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--s5);
+  border: 1px solid var(--rule);
+  border-radius: var(--r3);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+
+/* The popup's mode list. */
+.mode {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r2);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.mode:hover {
+  border-color: var(--rule-2);
+  background: var(--paper);
+}
+
+.mode:active {
+  transform: translateY(1px);
+}
+
+.mode__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--ink-2);
+}
+
+.mode__label {
+  display: block;
+  font-weight: 600;
+}
+
+.mode__text {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+/* The scheme belongs to the body, not the root: a document whose root asks for `dark`
+   gets an opaque dark canvas when it is framed, which would hide the page behind the
+   dialog. Declared last so it beats the light declaration in the same cascade tier. */
+body {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: dark;
+  }
+}

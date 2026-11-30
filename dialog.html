@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Symphony Capture</title>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      /* An iframe whose root asks for a dark colour scheme gets an opaque dark canvas
+         from Chrome, which hides the page behind the dialog. The root therefore keeps
+         `normal` (a transparent canvas), and the panel opts into the theme's scheme so
+         its select, checkbox and scrollbars still match. */
+      html,
+      body {
+        height: 100%;
+        background: transparent;
+        color-scheme: normal;
+      }
+
+      .panel {
+        color-scheme: light dark;
+      }
+      .panel {
+        gap: var(--s3);
+      }
+      img {
+        display: block;
+        align-self: center;
+        max-width: 100%;
+        max-height: 220px;
+        border: 1px solid var(--rule);
+        border-radius: var(--r2);
+        background: var(--sunken);
+      }
+      p {
+        margin: 0;
+      }
+      .failure {
+        color: var(--danger);
+        font-weight: 600;
+      }
+      .hint {
+        color: var(--ink-3);
+        font-size: var(--t-sm);
+      }
+      #open-settings {
+        align-self: flex-start;
+      }
+      #form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s3);
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+      }
+      .buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--s2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scrim">
+      <div class="panel">
+        <h1 id="heading">File a Symphony ticket</h1>
+        <img id="thumbnail" alt="Captured area" hidden />
+        <p id="failure" class="failure" role="alert" hidden></p>
+        <p id="hint" class="hint" hidden></p>
+        <p id="draft" hidden></p>
+        <button id="open-settings" class="btn btn--quiet" hidden>Open settings</button>
+        <div id="form" hidden>
+          <label class="field">
+            <span class="label">Comment</span>
+            <textarea class="input" id="comment" rows="4" required></textarea>
+          </label>
+          <label class="field">
+            <span class="label">Repository</span>
+            <select class="input" id="repo" disabled><option>Loading repositories…</option></select>
+          </label>
+          <label class="check"><input type="checkbox" id="start" /> <span>Start now</span></label>
+        </div>
+        <p id="filed" hidden></p>
+        <p id="status" class="field-note" hidden></p>
+        <div class="buttons">
+          <button id="cancel" class="btn" hidden>Cancel</button>
+          <button id="send" class="btn btn--primary" hidden disabled>Send</button>
+          <button id="close" class="btn btn--primary" hidden>Close</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="dialog.js"></script>
+  </body>
+</html>
