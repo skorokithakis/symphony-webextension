@@ -11,6 +11,10 @@ import { getSettings } from "./settings.js";
 // would silently empty everyone's dialog selection.
 const LAST_PROJECT_KEY = "lastRepoByOrigin";
 
+// One value for every site, unlike the project: whether to start the agent straight away is
+// a working habit, not something tied to the site's repository.
+const LAST_START_KEY = "lastStartNow";
+
 // Anything that comes back to the dialog. API errors carry the strings the API sent;
 // everything else (a dead network, a bug) only has a message.
 export function errorPayload(error) {
@@ -22,8 +26,17 @@ export function errorPayload(error) {
 }
 
 export async function dialogData(origin) {
-  const [projects, lastProjectByOrigin] = await Promise.all([listProjects(), readLastProjects()]);
-  return { projects: projects.projects, lastProject: lastProjectByOrigin[origin] ?? null };
+  const [projects, lastProjectByOrigin, storedStart] = await Promise.all([
+    listProjects(),
+    readLastProjects(),
+    chrome.storage.local.get(LAST_START_KEY),
+  ]);
+  return {
+    projects: projects.projects,
+    lastProject: lastProjectByOrigin[origin] ?? null,
+    // Unticked until the user has chosen otherwise, so no agent starts by default.
+    lastStart: storedStart[LAST_START_KEY] ?? false,
+  };
 }
 
 export async function sendTicket({
@@ -67,8 +80,9 @@ export async function sendTicket({
   }
 
   // Stored as soon as the ticket exists, so a failed Start does not forget the project the
-  // user picked for this site.
+  // user picked for this site, or their Start now choice.
   await rememberProject(origin, repoUrl);
+  await chrome.storage.local.set({ [LAST_START_KEY]: start });
 
   if (!start) return { ok: true, ...draftLink, started: false };
 

@@ -159,6 +159,7 @@ async function loadProjects() {
   );
   if (projects.some((project) => project.repo_url === data.lastProject))
     projectSelect.value = data.lastProject;
+  startNow.checked = data.lastStart;
   projectSelect.disabled = false;
   send.disabled = false;
 }
