@@ -34,6 +34,15 @@ document.addEventListener("keydown", (event) => {
 cancel.addEventListener("click", close);
 closeButton.addEventListener("click", close);
 send.addEventListener("click", submit);
+comment.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || !(event.ctrlKey || event.metaKey)) return;
+  event.preventDefault();
+  // Follow the Send button's state, so the shortcut cannot send while projects load, while
+  // a send is in flight, or after a draft ticket already exists. Auto-repeat is ignored
+  // because a held shortcut would otherwise send again after a fast failure, or as soon
+  // as projects finish loading.
+  if (!event.repeat && !send.disabled) submit();
+});
 settingsButton.addEventListener("click", () => {
   chrome.runtime.openOptionsPage();
   close();
